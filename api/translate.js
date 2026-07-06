@@ -75,7 +75,9 @@ export default async function handler(req, res) {
   try {
     const stream = getClient().messages.stream({
       model: "claude-opus-4-8",
-      max_tokens: 4096,
+      // Rewrites are meant to be concise (input caps at ~2k chars); a
+      // tight ceiling also stops runaway padding.
+      max_tokens: 1024,
       system: style.system,
       messages,
     });
